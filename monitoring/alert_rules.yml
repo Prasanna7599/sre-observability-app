@@ -1,0 +1,32 @@
+groups:
+  - name: sre_observability_alerts
+    rules:
+      # 1. Symptom-Based Critical Alert: Flask App Down
+      - alert: AppDown
+        expr: up{job="sre-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "SRE Flask App is DOWN"
+          description: "Prometheus cannot scrape sre-app:5000 for more than 30 seconds."
+
+      # 2. Saturation Alert: High CPU Usage (> 80%)
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected on EC2"
+          description: "CPU utilization has exceeded 80% for more than 1 minute."
+
+      # 3. Saturation Alert: High Memory Usage (> 85%)
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Memory usage detected on EC2"
+          description: "Available RAM has dropped below 15% for more than 1 minute."
