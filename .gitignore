@@ -1,12 +1,16 @@
+# Secrets & Keys
+*.pem
+*.key
+.env
+
+# Terraform State & Cache
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Python Virtual Env & Cache
 venv/
 __pycache__/
 *.pyc
-.env
-.DS_Store
-
-# Terraform files (NEVER commit state or secrets)
-.terraform/
-*.tfstate
-*.tfstate.backup
-*.tfvars
-.terraform.lock.hcl
+.pytest_cache/
